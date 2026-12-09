@@ -1,9 +1,6 @@
 // React hook for managing local component state
 import {useState} from "react";
 
-// Simple console test to confirm the file is loading
-console.log("TransactionForm LOADED from components folder");
-
 // ===============================
 // COMPONENT: TransactionForm
 // Handles creating a NEW transaction
@@ -24,6 +21,9 @@ function TransactionForm({onAdd}) {
 
     // Basic validation: require both fields
     if (!text || !amount) return;
+
+    // Basic validation: require amount to be a number
+    if (Number.isNaN(Number(amount))) return;
 
     // Build a new transaction object
     const newTransaction = {

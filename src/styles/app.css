@@ -143,7 +143,7 @@ h1 {
   color: #bbb;
   font-size: 1rem;
   cursor: pointer;
-  opacity: 0;
+  opacity: 0.5;
   transition: opacity 0.2s ease;
 }
 .delete-btn:hover {
@@ -321,10 +321,10 @@ input[type="number"] {
 @keyframes enterAnim {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: transLateY(0);
+    transform: translateY(0);
   }
 }

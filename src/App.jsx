@@ -1,6 +1,3 @@
-// Simple test to confirm App.jsx is loading
-console.log("App LOADED");
-
 // React hooks
 import {useState, useEffect, useRef} from "react";
 
@@ -109,8 +106,6 @@ function App() {
     <div className="app">
       <h1>Financial Tracker</h1>
 
-      <div></div>
-
       <div className="summary-section">
         {/* Balance summary */}
         <Balance total={totalBalance} />
@@ -122,17 +117,17 @@ function App() {
       {/* Filter Buttons */}
       <div className="filters">
         {/* Set filter to "all" */}
-        <button className={`btn ${filter === "all" ? "active" : " "}`} onClick={() => setFilter("all")}>
+        <button className={`btn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>
           All
         </button>
 
         {/* Set filter to "income" */}
-        <button className={`btn ${filter === "income" ? "active" : " "}`} onClick={() => setFilter("income")}>
+        <button className={`btn ${filter === "income" ? "active" : ""}`} onClick={() => setFilter("income")}>
           Income
         </button>
 
         {/* Set filter to "expense" */}
-        <button className={`btn ${filter === "expense" ? "active" : " "}`} onClick={() => setFilter("expense")}>
+        <button className={`btn ${filter === "expense" ? "active" : ""}`} onClick={() => setFilter("expense")}>
           Expense
         </button>
       </div>

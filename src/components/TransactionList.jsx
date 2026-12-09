@@ -121,6 +121,7 @@ function TransactionList({items, onDelete, onEdit}) {
   // Adds CSS class → waits → calls parent delete
   // ===============================
   const handleDelete = (id) => {
+    if (!confirm("Delete this Transaction?")) return;
     const el = document.getElementById(`t-${id}`);
     if (!el) return;
 
