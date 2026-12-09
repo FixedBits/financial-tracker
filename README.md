@@ -29,7 +29,7 @@ A React app for tracking income and expenses. Add, edit, delete and filter trans
 1. Type a description and an amount, then click **Add**.
 2. Use a negative number for an expense, like -25. Positive numbers count as income.
 3. Click **Edit** to change a transaction, then **Save** or **Cancel**.
-4. Click the **x** to delete a transaction.
+4. Click the **x** to delete a transaction, then confirm.
 5. Use the **All**, **Income** and **Expense** buttons to filter the list.
 
 ## Run Locally
