@@ -4,7 +4,7 @@ import {useEffect, useState} from "react";
 // Framer Motion for animations
 import {motion} from "framer-motion";
 
-// Animation settings for the entire list container
+// Animation settings for the list container
 const listVariants = {
   initial: {},
   animate: {
@@ -15,7 +15,7 @@ const listVariants = {
   },
 };
 
-// Animation settings for each individual list item
+// Animation settings for each list item
 const itemVariants = {
   initial: {opacity: 0, y: 12},
   animate: {
@@ -33,39 +33,29 @@ const itemVariants = {
   },
 };
 
-// ===============================
-// PARENT COMPONENT
-// Renders the entire transaction list
-// ===============================
+// Renders the full transaction list
 function TransactionList({items, onDelete, onEdit}) {
-  // ===============================
-  // CHILD COMPONENT (INLINE)
-  // Renders ONE transaction item
-  // ===============================
+  // Renders one transaction item
   function TransactionItem({t, onEdit}) {
-    // Local state: whether this item is in edit mode
+    // Whether this item is in edit mode
     const [isEditing, setIsEditing] = useState(false);
 
-    // Local state: editable text field
+    // Editable text field
     const [editText, setEditText] = useState(t.text);
 
-    // Local state: editable amount field
+    // Editable amount field
     const [editAmount, setEditAmount] = useState(t.amount);
-
-    // -------------------------------
-    // CHILD COMPONENT RETURN (UI for ONE item)
-    // -------------------------------
 
     return (
       <motion.li variants={itemVariants} id={`t-${t.id}`} className={`transaction-item ${t.isNew ? "enter" : ""}`}>
-        {/* If editing → show inputs */}
+        {/* Edit mode vs normal view */}
         {isEditing ? (
           <div className="edit-mode">
             <input className="edit-input" value={editText} onChange={(e) => setEditText(e.target.value)} />
 
             <input className="edit-input amount" type="number" value={editAmount} onChange={(e) => setEditAmount(Number(e.target.value))} />
 
-            {/* Save button → calls parent edit + exits edit mode */}
+            {/* Save edits, exit edit mode */}
             <button
               className="btn save-btn"
               onClick={() => {
@@ -76,26 +66,25 @@ function TransactionList({items, onDelete, onEdit}) {
               Save
             </button>
 
-            {/* Cancel button → exits edit mode */}
+            {/* Discard edits, exit edit mode */}
             <button className="btn cancel-btn" onClick={() => setIsEditing(false)}>
               Cancel
             </button>
           </div>
         ) : (
           <>
-            {/* Normal view mode */}
             <span className="transaction-text">{t.text}</span>
 
             <span className={`transaction-amount ${t.amount >= 0 ? "income" : "expense"}`}>$ {t.amount.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
 
-            {/* Edit button → enters edit mode */}
+            {/* Enter edit mode */}
             <button className="btn btn-ghost" onClick={() => setIsEditing(true)}>
               Edit
             </button>
           </>
         )}
 
-        {/* Delete button → triggers delete animation */}
+        {/* Trigger delete animation */}
         <button className="btn delete-btn" title="Delete Transaction" onClick={() => handleDelete(t.id)}>
           ×
         </button>
@@ -103,10 +92,7 @@ function TransactionList({items, onDelete, onEdit}) {
     );
   }
 
-  // ===============================
-  // SLIDE-IN ANIMATION FOR NEW ITEMS
-  // Runs whenever items change
-  // ===============================
+  // Slide-in animation for newly added items
   useEffect(() => {
     const elements = document.querySelectorAll(".transaction-item.enter");
     elements.forEach((el) => {
@@ -116,10 +102,7 @@ function TransactionList({items, onDelete, onEdit}) {
     });
   }, [items]);
 
-  // ===============================
-  // DELETE ANIMATION HANDLER
-  // Adds CSS class → waits → calls parent delete
-  // ===============================
+  // Delete animation, then remove from state after it finishes
   const handleDelete = (id) => {
     if (!confirm("Delete this Transaction?")) return;
     const el = document.getElementById(`t-${id}`);
@@ -133,10 +116,6 @@ function TransactionList({items, onDelete, onEdit}) {
     }, 250);
   };
 
-  // ===============================
-  // PARENT COMPONENT RETURN
-  // Renders the entire list + header
-  // ===============================
   return (
     <div className="transaction-list">
       <h2>Transactions</h2>
@@ -144,9 +123,8 @@ function TransactionList({items, onDelete, onEdit}) {
       {/* Empty state */}
       {items.length === 0 && <p className="empty">No transactions yet</p>}
 
-      {/* Animated list container */}
+      {/* Animated list */}
       <motion.ul variants={listVariants} initial="hidden" animate="show">
-        {/* Render each transaction using the child component */}
         {items.map((t) => (
           <TransactionItem t={t} key={t.id} onEdit={onEdit} />
         ))}

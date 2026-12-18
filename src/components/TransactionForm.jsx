@@ -1,39 +1,30 @@
-// React hook for managing local component state
+// React hook for local state
 import {useState} from "react";
 
-// ===============================
-// COMPONENT: TransactionForm
-// Handles creating a NEW transaction
-// ===============================
+// Form for creating a new transaction
 function TransactionForm({onAdd}) {
-  // Local state: text input field
+  // Text input field
   const [text, setText] = useState("");
 
-  // Local state: amount input field
+  // Amount input field
   const [amount, setAmount] = useState("");
 
-  // ===============================
-  // FORM SUBMIT HANDLER
   // Runs when the user clicks "Add"
-  // ===============================
   const handleSubmit = (e) => {
-    e.preventDefault(); // Prevent page reload
+    e.preventDefault();
 
-    // Basic validation: require both fields
+    // Require both fields, and a valid number
     if (!text || !amount) return;
-
-    // Basic validation: require amount to be a number
     if (Number.isNaN(Number(amount))) return;
 
-    // Build a new transaction object
+    // Build and send the new transaction up to the parent
     const newTransaction = {
-      id: Date.now(), // unique ID
-      text, // description
-      amount: Number(amount), // convert string → number
-      isNew: true, // used for animation
+      id: Date.now(),
+      text,
+      amount: Number(amount),
+      isNew: true,
     };
 
-    // Send the new transaction UP to the parent component
     onAdd(newTransaction);
 
     // Reset form fields
@@ -41,10 +32,6 @@ function TransactionForm({onAdd}) {
     setAmount("");
   };
 
-  // ===============================
-  // COMPONENT RETURN (UI)
-  // Renders the form with two inputs + button
-  // ===============================
   return (
     <form className="transaction-form" onSubmit={handleSubmit}>
       {/* Description input */}
@@ -61,5 +48,4 @@ function TransactionForm({onAdd}) {
   );
 }
 
-// Export the component so App.jsx can use it
 export default TransactionForm;
