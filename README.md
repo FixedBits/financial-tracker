@@ -6,11 +6,11 @@ A React app for tracking income and expenses. Add, edit, delete and filter trans
 
 ![Financial Tracker app](screenshots/financial-tracker.png)
 
-![Editing a transaction](screenshots/tracker-edit.png)
+![Editing a transaction](screenshots/financial-tracker-edit.png)
 
 ## Features
 
-- Add transactions with a description and an amount
+- Add transactions with a description and amount, choosing Expense or Income with one tap.
 - Edit or delete any transaction
 - Filter the list by All, Income or Expense
 - Balance updates automatically and turns red when negative
@@ -26,11 +26,10 @@ A React app for tracking income and expenses. Add, edit, delete and filter trans
 
 ## How to Use
 
-1. Type a description and an amount, then click **Add**.
-2. Use a negative number for an expense, like -25. Positive numbers count as income.
-3. Click **Edit** to change a transaction, then **Save** or **Cancel**.
-4. Click the **x** to delete a transaction, then confirm.
-5. Use the **All**, **Income** and **Expense** buttons to filter the list.
+1. Type a description and an amount, pick Expense or Income, then click **Add**.
+2. Click **Edit** to change a transaction, then **Save** or **Cancel**.
+3. Click the **x** to delete a transaction, then confirm.
+4. Use the **All**, **Income** and **Expense** buttons to filter the list.
 
 ## Run Locally
 
